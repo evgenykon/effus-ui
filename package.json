@@ -1,7 +1,7 @@
 {
   "name": "effus-ui",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "Effus UI — design tokens and Vue components",
   "author": "evgenykon",
