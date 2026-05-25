@@ -2,11 +2,44 @@
 import { ref, computed } from 'vue'
 import {
   Block, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
-  Checkbox, CheckboxGroup, Columns, Container, ContainerFull, ContainerNarrow, Dropdown,
+  Checkbox, CheckboxGroup, Code, Columns, Container, ContainerFull, ContainerNarrow, Dropdown,
   FileInput, Header, Hero, Input, InputGroup, Label, LeftDrawer, Modal, Navbar,
-  Notification, Pagination, ProgressBar, RadioButton, RadioGroup, Select, Table, Tabs,
+  Notification, Pagination, Pre, ProgressBar, RadioButton, RadioGroup, Select, Table, Tabs,
   Tag, Textarea, Title,
 } from '../src/index.ts'
+
+const codes: Record<string, string> = {
+  button: '<Button>Default</Button>\n<Button variant="success">Success</Button>\n<Button variant="destructive">Destructive</Button>\n<Button variant="outline">Outline</Button>\n<Button size="sm">Small</Button>\n<Button size="lg">Large</Button>',
+  tabs: '<Tabs v-model="activeTab" :tabs="tabs" />',
+  navbar: '<Navbar fixed>\n  <Header :level="3">Title</Header>\n</Navbar>',
+  pagination: '<Pagination :total="10" v-model="page" />',
+  modal: '<Button @click="modalOpen = true">Open</Button>\n<Modal :open="modalOpen" title="Title" @close="modalOpen = false">\n  <p>Body</p>\n  <template #footer>\n    <Button @click="modalOpen = false">Close</Button>\n  </template>\n</Modal>',
+  input: '<Input v-model="name" placeholder="Enter name" />\n<Input type="email" placeholder="Email" />\n<Input placeholder="Disabled" disabled />\n<Input placeholder="Error" error="Required field" />',
+  textarea: '<Textarea placeholder="Multi-line..." />\n<Textarea :rows="6" />\n<Textarea disabled />',
+  file: '<FileInput label="Upload" accept=".pdf" />\n<FileInput label="Images" accept="image/*" multiple />',
+  'input-group': '<InputGroup pre="$" post=".00">\n  <Input placeholder="Amount" />\n</InputGroup>\n<InputGroup pre="https://">\n  <Input placeholder="domain.com" />\n</InputGroup>',
+  label: '<Label htmlFor="name">Name</Label>\n<Input id="name" />',
+  select: '<Select v-model="value" :options="options" />',
+  dropdown: '<Dropdown v-model="value" :items="items" label="Country" />',
+  checkbox: '<Checkbox v-model="val" label="I agree" />\n<Checkbox label="Disabled" disabled />',
+  'checkbox-group': '<CheckboxGroup v-model="selected" :options="options" />',
+  radio: '<RadioButton value="a" label="Option A" />',
+  'radio-group': '<RadioGroup v-model="value" :options="options" />',
+  table: '<Table :columns="columns" :data="data" />',
+  card: '<Card>\n  <CardHeader>\n    <CardTitle>Title</CardTitle>\n    <CardDescription>Desc</CardDescription>\n  </CardHeader>\n  <CardContent>Content</CardContent>\n  <CardFooter>\n    <Button>Action</Button>\n  </CardFooter>\n</Card>',
+  code: '<Code inline>npm install effus-ui</Code>\n<Code>const x = 1</Code>',
+  pre: '<Pre>{\n    "name": "effus-ui",\n    "version": "0.1.0"\n  }\n</Pre>',
+  block: '<Block title="Title">Content</Block>\n<Block variant="primary">Content</Block>\n<Block variant="muted">Content</Block>',
+  notification: '<Notification variant="info">Message</Notification>\n<Notification variant="success" closable>Success</Notification>\n<Notification variant="error">Error</Notification>',
+  progress: '<ProgressBar :value="50" variant="primary" showLabel />',
+  tag: '<Tag>Default</Tag>\n<Tag variant="primary">Primary</Tag>\n<Tag closable>Closable</Tag>',
+  title: '<Title title="Page Title" subtitle="Description" />\n<Title title="Large" size="lg" />',
+  header: '<Header :level="1">Heading 1</Header>\n<Header :level="2">Heading 2</Header>',
+  container: '<Container size="sm">Narrow</Container>\n<Container size="lg">Wide</Container>\n<Container size="full">Full</Container>',
+  'containers-named': '<ContainerNarrow>Content</ContainerNarrow>\n<Container>Content</Container>\n<ContainerFull>Content</ContainerFull>',
+  columns: '<Columns :cols="3" gap="lg">\n  <div>Col 1</div>\n  <div>Col 2</div>\n  <div>Col 3</div>\n</Columns>',
+  hero: '<Hero title="Title" description="Description" />',
+}
 
 const notifications = ref([
   { id: 1, text: 'Info notification — for general messages.', variant: 'info' as const },
@@ -19,8 +52,9 @@ function closeNotification(id: number) {
   notifications.value = notifications.value.filter(n => n.id !== id)
 }
 
-function copyCode(text: string) {
-  navigator.clipboard.writeText(text)
+function copyCode(key: string) {
+  navigator.clipboard.writeText(codes[key])
+  copied.value = key
 }
 
 const groups = [
@@ -58,6 +92,8 @@ const groups = [
   {
     name: 'Data Display',
     items: [
+      { id: 'code', label: 'Code' },
+      { id: 'pre', label: 'Pre' },
       { id: 'table', label: 'Table' },
       { id: 'card', label: 'Card' },
       { id: 'block', label: 'Block' },
@@ -199,7 +235,7 @@ const tableData = [
             </CardContent>
           </Card>
           <div class="code-block-wrap">
-            <button class="code-copy-btn" @click="copyCode(`&lt;Button&gt;Default&lt;/Button&gt;\n&lt;Button variant=&quot;success&quot;&gt;Success&lt;/Button&gt;\n&lt;Button variant=&quot;destructive&quot;&gt;Destructive&lt;/Button&gt;\n&lt;Button variant=&quot;outline&quot;&gt;Outline&lt;/Button&gt;\n&lt;Button size=&quot;sm&quot;&gt;Small&lt;/Button&gt;\n&lt;Button size=&quot;lg&quot;&gt;Large&lt;/Button&gt;`), copied = 'button'" :class="{ 'copied': copied === 'button' }">{{ copied === 'button' ? 'Copied' : 'Copy' }}</button>
+            <button class="code-copy-btn" @click="copyCode('button')" :class="{ 'copied': copied === 'button' }">{{ copied === 'button' ? 'Copied' : 'Copy' }}</button>
             <pre class="code-block"><code>&lt;Button&gt;Default&lt;/Button&gt;
 &lt;Button variant="success"&gt;Success&lt;/Button&gt;
 &lt;Button variant="destructive"&gt;Destructive&lt;/Button&gt;
@@ -216,6 +252,10 @@ const tableData = [
               <Tabs v-model="activeTab" :tabs="tabs" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('tabs')" :class="{ 'copied': copied === 'tabs' }">{{ copied === 'tabs' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Tabs v-model=&quot;activeTab&quot; :tabs=&quot;tabs&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="navbar" class="mb-8">
@@ -225,6 +265,12 @@ const tableData = [
               <p class="text-sm text-muted-foreground">Navbar is visible at the top of this page (sticky/fixed). See the dark bar above.</p>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('navbar')" :class="{ 'copied': copied === 'navbar' }">{{ copied === 'navbar' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Navbar fixed&gt;
+  &lt;Header :level=&quot;3&quot;&gt;Title&lt;/Header&gt;
+&lt;/Navbar&gt;</code></pre>
+          </div>
         </section>
 
         <section id="pagination" class="mb-8">
@@ -234,6 +280,10 @@ const tableData = [
               <Pagination :total="10" v-model="page" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('pagination')" :class="{ 'copied': copied === 'pagination' }">{{ copied === 'pagination' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Pagination :total=&quot;10&quot; v-model=&quot;page&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="modal" class="mb-8">
@@ -251,6 +301,16 @@ const tableData = [
               </Modal>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('modal')" :class="{ 'copied': copied === 'modal' }">{{ copied === 'modal' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Button @click=&quot;modalOpen = true&quot;&gt;Open&lt;/Button&gt;
+&lt;Modal :open=&quot;modalOpen&quot; title=&quot;Title&quot; @close=&quot;modalOpen = false&quot;&gt;
+  &lt;p&gt;Body&lt;/p&gt;
+  &lt;template #footer&gt;
+    &lt;Button @click=&quot;modalOpen = false&quot;&gt;Close&lt;/Button&gt;
+  &lt;/template&gt;
+&lt;/Modal&gt;</code></pre>
+          </div>
         </section>
 
         <section id="input" class="mb-8">
@@ -264,6 +324,13 @@ const tableData = [
               <Input placeholder="Invalid input" error="This field is required" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('input')" :class="{ 'copied': copied === 'input' }">{{ copied === 'input' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Input v-model=&quot;name&quot; placeholder=&quot;Enter name&quot; /&gt;
+&lt;Input type=&quot;email&quot; placeholder=&quot;Email&quot; /&gt;
+&lt;Input placeholder=&quot;Disabled&quot; disabled /&gt;
+&lt;Input placeholder=&quot;Error&quot; error=&quot;Required field&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="textarea" class="mb-8">
@@ -275,6 +342,12 @@ const tableData = [
               <Textarea placeholder="Disabled textarea" disabled />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('textarea')" :class="{ 'copied': copied === 'textarea' }">{{ copied === 'textarea' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Textarea placeholder=&quot;Multi-line...&quot; /&gt;
+&lt;Textarea :rows=&quot;6&quot; /&gt;
+&lt;Textarea disabled /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="file" class="mb-8">
@@ -286,6 +359,11 @@ const tableData = [
               <FileInput label="Disabled upload" disabled />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('file')" :class="{ 'copied': copied === 'file' }">{{ copied === 'file' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;FileInput label=&quot;Upload&quot; accept=&quot;.pdf&quot; /&gt;
+&lt;FileInput label=&quot;Images&quot; accept=&quot;image/*&quot; multiple /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="input-group" class="mb-8">
@@ -303,6 +381,15 @@ const tableData = [
               </InputGroup>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('input-group')" :class="{ 'copied': copied === 'input-group' }">{{ copied === 'input-group' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;InputGroup pre=&quot;$&quot; post=&quot;.00&quot;&gt;
+  &lt;Input placeholder=&quot;Amount&quot; /&gt;
+&lt;/InputGroup&gt;
+&lt;InputGroup pre=&quot;https://&quot;&gt;
+  &lt;Input placeholder=&quot;domain.com&quot; /&gt;
+&lt;/InputGroup&gt;</code></pre>
+          </div>
         </section>
 
         <section id="label" class="mb-8">
@@ -319,6 +406,11 @@ const tableData = [
               </div>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('label')" :class="{ 'copied': copied === 'label' }">{{ copied === 'label' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Label htmlFor=&quot;name&quot;&gt;Name&lt;/Label&gt;
+&lt;Input id=&quot;name&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="select" class="mb-8">
@@ -328,6 +420,10 @@ const tableData = [
               <Select v-model="country" :options="countries" placeholder="Choose a country" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('select')" :class="{ 'copied': copied === 'select' }">{{ copied === 'select' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Select v-model=&quot;value&quot; :options=&quot;options&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="dropdown" class="mb-8">
@@ -339,6 +435,10 @@ const tableData = [
               <Dropdown v-model="country" :items="countries" label="Country" variant="ghost" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('dropdown')" :class="{ 'copied': copied === 'dropdown' }">{{ copied === 'dropdown' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Dropdown v-model=&quot;value&quot; :items=&quot;items&quot; label=&quot;Country&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="checkbox" class="mb-8">
@@ -349,6 +449,11 @@ const tableData = [
               <Checkbox label="Disabled checkbox" disabled />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('checkbox')" :class="{ 'copied': copied === 'checkbox' }">{{ copied === 'checkbox' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Checkbox v-model=&quot;val&quot; label=&quot;I agree&quot; /&gt;
+&lt;Checkbox label=&quot;Disabled&quot; disabled /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="checkbox-group" class="mb-8">
@@ -358,6 +463,10 @@ const tableData = [
               <CheckboxGroup v-model="checkboxGroup" :options="checkboxOptions" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('checkbox-group')" :class="{ 'copied': copied === 'checkbox-group' }">{{ copied === 'checkbox-group' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;CheckboxGroup v-model=&quot;selected&quot; :options=&quot;options&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="radio" class="mb-8">
@@ -369,6 +478,10 @@ const tableData = [
               <RadioButton value="c" label="Option C (disabled)" disabled />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('radio')" :class="{ 'copied': copied === 'radio' }">{{ copied === 'radio' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;RadioButton value=&quot;a&quot; label=&quot;Option A&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="radio-group" class="mb-8">
@@ -378,6 +491,10 @@ const tableData = [
               <RadioGroup v-model="radioValue" :options="radioOptions" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('radio-group')" :class="{ 'copied': copied === 'radio-group' }">{{ copied === 'radio-group' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;RadioGroup v-model=&quot;value&quot; :options=&quot;options&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="table" class="mb-8">
@@ -387,6 +504,51 @@ const tableData = [
               <Table :columns="tableColumns" :data="tableData" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('table')" :class="{ 'copied': copied === 'table' }">{{ copied === 'table' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Table :columns=&quot;columns&quot; :data=&quot;data&quot; /&gt;</code></pre>
+          </div>
+        </section>
+
+        <section id="code" class="mb-8">
+          <Header :level="2" class="mb-4">Code</Header>
+          <Card>
+            <CardContent class="flex flex-col gap-4">
+              <p class="text-sm text-muted-foreground">Inline code: <Code inline>npm run build</Code> inside text.</p>
+              <Code copy>const greeting = 'Hello, world!'
+console.log(greeting)</Code>
+              <Code copy>npm install effus-ui</Code>
+            </CardContent>
+          </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('code')" :class="{ 'copied': copied === 'code' }">{{ copied === 'code' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Code inline&gt;npm install effus-ui&lt;/Code&gt;
+&lt;Code&gt;const x = 1&lt;/Code&gt;</code></pre>
+          </div>
+        </section>
+
+        <section id="pre" class="mb-8">
+          <Header :level="2" class="mb-4">Pre</Header>
+          <Card>
+            <CardContent class="flex flex-col gap-4">
+              <Pre>{
+  "name": "effus-ui",
+  "version": "0.1.0",
+  "private": false
+}</Pre>
+              <Pre>function hello() {
+  return 'world'
+}</Pre>
+            </CardContent>
+          </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('pre')" :class="{ 'copied': copied === 'pre' }">{{ copied === 'pre' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Pre&gt;
+  {
+    &quot;name&quot;: &quot;effus-ui&quot;
+  }
+&lt;/Pre&gt;</code></pre>
+          </div>
         </section>
 
         <section id="card" class="mb-8">
@@ -476,6 +638,19 @@ const tableData = [
               </CardFooter>
             </Card>
           </div>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('card')" :class="{ 'copied': copied === 'card' }">{{ copied === 'card' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Card&gt;
+  &lt;CardHeader&gt;
+    &lt;CardTitle&gt;Title&lt;/CardTitle&gt;
+    &lt;CardDescription&gt;Desc&lt;/CardDescription&gt;
+  &lt;/CardHeader&gt;
+  &lt;CardContent&gt;Content&lt;/CardContent&gt;
+  &lt;CardFooter&gt;
+    &lt;Button&gt;Action&lt;/Button&gt;
+  &lt;/CardFooter&gt;
+&lt;/Card&gt;</code></pre>
+          </div>
         </section>
 
         <section id="block" class="mb-8">
@@ -490,6 +665,12 @@ const tableData = [
             <Block variant="muted">
               <p class="text-sm text-muted-foreground">A muted block without a title.</p>
             </Block>
+          </div>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('block')" :class="{ 'copied': copied === 'block' }">{{ copied === 'block' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Block title=&quot;Title&quot;&gt;Content&lt;/Block&gt;
+&lt;Block variant=&quot;primary&quot;&gt;Content&lt;/Block&gt;
+&lt;Block variant=&quot;muted&quot;&gt;Content&lt;/Block&gt;</code></pre>
           </div>
         </section>
 
@@ -509,6 +690,12 @@ const tableData = [
               This notification cannot be dismissed.
             </Notification>
           </div>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('notification')" :class="{ 'copied': copied === 'notification' }">{{ copied === 'notification' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Notification variant=&quot;info&quot;&gt;Message&lt;/Notification&gt;
+&lt;Notification variant=&quot;success&quot; closable&gt;Success&lt;/Notification&gt;
+&lt;Notification variant=&quot;error&quot;&gt;Error&lt;/Notification&gt;</code></pre>
+          </div>
         </section>
 
         <section id="progress" class="mb-8">
@@ -522,6 +709,10 @@ const tableData = [
               <ProgressBar :value="90" variant="error" showLabel />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('progress')" :class="{ 'copied': copied === 'progress' }">{{ copied === 'progress' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;ProgressBar :value=&quot;50&quot; variant=&quot;primary&quot; showLabel /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="tag" class="mb-8">
@@ -537,6 +728,12 @@ const tableData = [
               <Tag variant="success" closable>Done</Tag>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('tag')" :class="{ 'copied': copied === 'tag' }">{{ copied === 'tag' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Tag&gt;Default&lt;/Tag&gt;
+&lt;Tag variant=&quot;primary&quot;&gt;Primary&lt;/Tag&gt;
+&lt;Tag closable&gt;Closable&lt;/Tag&gt;</code></pre>
+          </div>
         </section>
 
         <section id="title" class="mb-8">
@@ -547,6 +744,11 @@ const tableData = [
               <Title title="Large Section Title" subtitle="A larger title variant for important sections." size="lg" />
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('title')" :class="{ 'copied': copied === 'title' }">{{ copied === 'title' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Title title=&quot;Page Title&quot; subtitle=&quot;Description&quot; /&gt;
+&lt;Title title=&quot;Large&quot; size=&quot;lg&quot; /&gt;</code></pre>
+          </div>
         </section>
 
         <section id="header" class="mb-8">
@@ -561,6 +763,11 @@ const tableData = [
               <Header :level="6">Heading 6</Header>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('header')" :class="{ 'copied': copied === 'header' }">{{ copied === 'header' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Header :level=&quot;1&quot;&gt;Heading 1&lt;/Header&gt;
+&lt;Header :level=&quot;2&quot;&gt;Heading 2&lt;/Header&gt;</code></pre>
+          </div>
         </section>
 
         <section id="container" class="mb-8">
@@ -570,6 +777,12 @@ const tableData = [
               <p class="text-sm text-muted-foreground">Container wraps content with responsive max-width. Sizes: sm, default, lg, xl, full.</p>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('container')" :class="{ 'copied': copied === 'container' }">{{ copied === 'container' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Container size=&quot;sm&quot;&gt;Narrow&lt;/Container&gt;
+&lt;Container size=&quot;lg&quot;&gt;Wide&lt;/Container&gt;
+&lt;Container size=&quot;full&quot;&gt;Full&lt;/Container&gt;</code></pre>
+          </div>
         </section>
 
         <section id="containers-named" class="mb-8">
@@ -596,6 +809,12 @@ const tableData = [
               </div>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('containers-named')" :class="{ 'copied': copied === 'containers-named' }">{{ copied === 'containers-named' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;ContainerNarrow&gt;Content&lt;/ContainerNarrow&gt;
+&lt;Container&gt;Content&lt;/Container&gt;
+&lt;ContainerFull&gt;Content&lt;/ContainerFull&gt;</code></pre>
+          </div>
         </section>
 
         <section id="columns" class="mb-8">
@@ -620,11 +839,23 @@ const tableData = [
               </Columns>
             </CardContent>
           </Card>
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('columns')" :class="{ 'copied': copied === 'columns' }">{{ copied === 'columns' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Columns :cols=&quot;3&quot; gap=&quot;lg&quot;&gt;
+  &lt;div&gt;Col 1&lt;/div&gt;
+  &lt;div&gt;Col 2&lt;/div&gt;
+  &lt;div&gt;Col 3&lt;/div&gt;
+&lt;/Columns&gt;</code></pre>
+          </div>
         </section>
 
         <section id="hero" class="mb-8">
           <Header :level="2" class="mb-4">Hero</Header>
           <Hero title="Effus UI" description="Design tokens and Vue components — ready to use in your projects." />
+          <div class="code-block-wrap">
+            <button class="code-copy-btn" @click="copyCode('hero')" :class="{ 'copied': copied === 'hero' }">{{ copied === 'hero' ? 'Copied' : 'Copy' }}</button>
+            <pre class="code-block"><code>&lt;Hero title=&quot;Title&quot; description=&quot;Description&quot; /&gt;</code></pre>
+          </div>
         </section>
       </Container>
     </main>
@@ -720,7 +951,7 @@ const tableData = [
 .code-block {
   padding: 14px 16px;
   margin: 0;
-  background: #111;
+  background: #000;
   border-radius: 6px;
   overflow-x: auto;
   font-size: 12px;
@@ -834,19 +1065,9 @@ const tableData = [
 }
 
 .card-stat-desc {
-  font-size: 10px;
-  color: var(--muted-foreground);
-  opacity: 0.7;
-  min-width: 0;
-}
-
-.card-stat-desc {
   font-size: 11px;
   color: var(--muted-foreground);
   opacity: 0.7;
-}
-
-.stat-desc-sep {
-  opacity: 0.4;
+  min-width: 0;
 }
 </style>
