@@ -73,14 +73,14 @@ const select = () => {
 }
 
 .radio-input:checked + .radio-box {
-  border-color: var(--primary);
+  border-color: var(--accent);
 }
 
 .radio-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--accent);
   opacity: 0;
   transform: scale(0);
   transition: all 0.15s;

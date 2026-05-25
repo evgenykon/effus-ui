@@ -16,8 +16,8 @@
       "require": "./dist/index.cjs"
     },
     "./theme": {
-      "import": "./dist/theme.css",
-      "require": "./dist/theme.css"
+      "import": "./dist/effus-ui.css",
+      "require": "./dist/effus-ui.css"
     },
     "./dist/*": "./dist/*"
   },
@@ -27,6 +27,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "build:playground": "BUILD_PLAYGROUND=true vite build",
     "preview": "vite preview"
   },
   "dependencies": {

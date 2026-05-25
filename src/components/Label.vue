@@ -16,6 +16,13 @@ defineProps<{
 <style scoped>
 .label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  transition: color 0.15s;
+}
+</style>
+
+<style>
+.label:has(+ :focus-within) {
+  color: #ffd700;
 }
 </style>

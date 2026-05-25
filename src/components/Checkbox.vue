@@ -73,8 +73,8 @@ const toggle = () => {
 }
 
 .checkbox-input:checked + .checkbox-box {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .checkbox-input:focus-visible + .checkbox-box {

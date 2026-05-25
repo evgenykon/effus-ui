@@ -75,10 +75,11 @@ const select = (value: string) => {
 
 .tabs-trigger:hover {
   color: var(--foreground);
+  border-bottom-color: #ffd700;
 }
 
 .tabs-trigger--active {
-  color: var(--foreground);
-  border-bottom-color: var(--primary);
+  color: #fff;
+  border-bottom-color: var(--accent);
 }
 </style>

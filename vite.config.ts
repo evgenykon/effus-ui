@@ -4,11 +4,13 @@ import { resolve } from 'path'
 
 export default defineConfig(({ mode }) => {
   const isDev = mode === 'development'
+  const isPlayground = process.env.BUILD_PLAYGROUND === 'true'
 
-  if (isDev) {
+  if (isDev || isPlayground) {
     return {
       plugins: [vue()],
       root: resolve(__dirname, 'dev'),
+      base: isPlayground ? '/effus-ui/' : '/',
       resolve: {
         alias: {
           '~': resolve(__dirname, 'src'),
@@ -21,6 +23,10 @@ export default defineConfig(({ mode }) => {
           usePolling: true,
         },
       },
+      build: isPlayground ? {
+        outDir: resolve(__dirname, 'dev/dist'),
+        emptyOutDir: true,
+      } : undefined,
     }
   }
 

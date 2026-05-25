@@ -20,7 +20,7 @@ Design tokens (CSS variables) and Vue components.
 ## Build
 
 ```bash
-npm run build    # produces dist/index.js + dist/index.cjs + dist/theme.css
+npm run build    # produces dist/index.js + dist/index.cjs + dist/effus-ui.css
 ```
 
 ## Development
@@ -34,4 +34,4 @@ docker compose up        # same inside Docker
 
 - Toggle dark mode by adding/removing `.dark` class on `<html>`
 - All colors defined as CSS custom properties in `:root` and `.dark`
-- Consumers must import `dist/theme.css`
+- Consumers must import `dist/effus-ui.css`

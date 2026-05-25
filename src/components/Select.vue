@@ -134,11 +134,12 @@ const select = (value: string | number) => {
 }
 
 .select-option:hover {
-  background: var(--muted);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .select-option--selected {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 </style>
