@@ -8,7 +8,13 @@ export default defineConfig(({ mode }) => {
 
   if (isDev || isPlayground) {
     return {
-      plugins: [vue()],
+      plugins: [vue({
+        template: {
+          compilerOptions: {
+            whitespace: 'preserve',
+          },
+        },
+      })],
       root: resolve(__dirname, 'dev'),
       base: isPlayground ? '/effus-ui/' : '/',
       resolve: {
