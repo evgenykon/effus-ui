@@ -1,0 +1,47 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { resolve } from 'path'
+
+export default defineConfig(({ mode }) => {
+  const isDev = mode === 'development'
+
+  if (isDev) {
+    return {
+      plugins: [vue()],
+      root: resolve(__dirname, 'dev'),
+      resolve: {
+        alias: {
+          '~': resolve(__dirname, 'src'),
+        },
+      },
+      server: {
+        port: 5173,
+        host: '0.0.0.0',
+        watch: {
+          usePolling: true,
+        },
+      },
+    }
+  }
+
+  return {
+    plugins: [vue()],
+    build: {
+      lib: {
+        entry: resolve(__dirname, 'src/index.ts'),
+        name: 'EffusUi',
+        formats: ['es', 'cjs'],
+        fileName: (format) => format === 'es' ? 'index.js' : 'index.cjs',
+      },
+      rollupOptions: {
+        external: ['vue'],
+        output: {
+          globals: {
+            vue: 'Vue',
+          },
+        },
+      },
+      cssCodeSplit: false,
+    },
+  }
+})
