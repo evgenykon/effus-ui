@@ -4,8 +4,16 @@
   "version": "0.1.0",
   "private": false,
   "description": "Effus UI — design tokens and Vue components",
-  "author": "",
+  "author": "evgenykon",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/evgenykon/effus-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/evgenykon/effus-ui/issues"
+  },
+  "homepage": "https://github.com/evgenykon/effus-ui#readme",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -28,15 +36,14 @@
     "dev": "vite",
     "build": "vite build && vue-tsc -p tsconfig.build.json",
     "build:playground": "BUILD_PLAYGROUND=true vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "vue": "^3.5.0"
+    "preview": "vite preview",
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
     "typescript": "^6.0.0",
     "vite": "^8.0.0",
+    "vue": "^3.5.0",
     "vue-tsc": "^3.0.0"
   },
   "peerDependencies": {
